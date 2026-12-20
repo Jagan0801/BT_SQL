@@ -35,7 +35,7 @@ CREATE TABLE payments (
     foreign key (order_id) references orders(order_id)
 );
 
--- customers (10 rows)
+
 INSERT INTO customers VALUES (1,  'Arun',    'Chennai',    '2023-01-10'),
 (2,  'Priya',   'Coimbatore', '2023-02-15'),
 (3,  'Karthik', 'Chennai',    '2023-03-22'),
@@ -47,7 +47,7 @@ INSERT INTO customers VALUES (1,  'Arun',    'Chennai',    '2023-01-10'),
 (9,  'Kavya',   'Bangalore',  '2023-11-25'),
 (10, 'Naveen',  'Coimbatore', '2023-12-12');
 
--- products (10 rows)
+
 INSERT INTO products VALUES (1,  'Wireless Mouse', 'Electronics', 599),
 (2,  'Keyboard',       'Electronics', 1299),
 (3,  'Headphones',     'Electronics', 1999),
@@ -59,7 +59,7 @@ INSERT INTO products VALUES (1,  'Wireless Mouse', 'Electronics', 599),
 (9,  'Yoga Mat',       'Fitness',     899),
 (10, 'Coffee Mug',     'Home',        299);
 
--- orders (10 rows)
+
 INSERT INTO orders VALUES (1,  1, 1,  2, '2024-01-05', 'Delivered'),
 (2,  2, 5,  4, '2024-01-12', 'Delivered'),
 (3,  3, 3,  1, '2024-02-03', 'Cancelled'),
@@ -71,7 +71,7 @@ INSERT INTO orders VALUES (1,  1, 1,  2, '2024-01-05', 'Delivered'),
 (9,  3, 4,  1, '2024-05-09', 'Delivered'),
 (10, 4, 10, 2, '2024-05-20', 'Delivered');
 
--- payments (10 rows, one for each order)
+
 INSERT INTO payments VALUES (1,  1,  'UPI', 1198, 'Paid'),
 (2,  2,  'Credit Card', 1000, 'Paid'),
 (3,  3,  'UPI',  1999, 'Refunded'),
@@ -187,7 +187,6 @@ select c.name,o.order_id,o.order_date,lag(o.order_date) over(partition by o.cust
 customers c join orders o on c.customer_id = o.customer_id;
 
 -- FIND THE MONTHLY REVENUE AND THE GROWTH FROM THE LAST MONTH. (CTE + LAG())
--- CTE: revenue of each month (only paid money)
 with monthly as (
 select
 	date_format(o.order_date, '%Y-%m') as month,  sum(pa.amount) as revenue from orders o
